@@ -93,3 +93,53 @@ test('tras recargar, recuperar una operación pendiente impide un alta tardía',
   assert.deepEqual(await second('recover', { op: next.op }), result)
   assert.deepEqual(store.counts(), [1, 1])
 })
+
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+test('reinicio real, retirada del módulo y cambio de empresa en un mismo puerto', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'seguimiento-reinicio-'))
+  let server,
+    port = 0
+  const start = async (name) => {
+    if (server) await new Promise((resolve) => server.close(resolve))
+    server = createApp(name, {
+      html: 'demo',
+      open: (company) => openStore(join(root, company + '.sqlite'), company),
+    })
+    server.listen(port, '127.0.0.1')
+    await once(server, 'listening')
+    port = server.address().port
+    const origin = 'http://127.0.0.1:' + port
+    const page = await fetch(origin, { headers: { connection: 'close' } })
+    await page.text()
+    const headers = {
+      origin,
+      'content-type': 'application/json',
+      'x-orbit-tab': page.headers.get('x-orbit-tab'),
+      'x-orbit-instance': page.headers.get('x-orbit-instance'),
+      connection: 'close',
+    }
+    return (path, body = {}) =>
+      fetch(origin + '/api/' + path, { method: 'POST', headers, body: JSON.stringify(body) })
+  }
+  t.after(async () => {
+    if (server) await new Promise((resolve) => server.close(resolve))
+    rmSync(root, { recursive: true, force: true })
+  })
+  const north = await start('norte')
+  const { op } = await (
+    await north('preview', { seq: 1, owner: 'norte-u0', text: 'Llama mañana por propuesta 47' })
+  ).json()
+  const receipt = await (await north('confirm', { op })).json()
+  assert.equal(receipt.state, 'saved')
+  const south = await start('sur')
+  assert.equal((await north('agenda')).status, 409)
+  assert.equal((await (await south('recover', { op })).json()).state, 'not_found')
+  const disabled = await start({ company: 'norte', schema: 1, modules: [] })
+  assert.equal((await disabled('agenda')).status, 404)
+  const restored = await start('norte')
+  assert.deepEqual(await (await restored('recover', { op })).json(), receipt)
+  assert.deepEqual(await (await restored('confirm', { op })).json(), receipt)
+  assert.equal((await (await restored('agenda')).json()).tasks.length, 1)
+})

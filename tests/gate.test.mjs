@@ -45,3 +45,21 @@ test('el comprobante y la tarea reabierta coinciden con la orden completa', () =
   assert.equal(ok(lost, undefined), false)
   assert.equal(ok({ ...lost, task: { ...planned, date: '2026-10-13' } }, stored), false)
 })
+
+import { mkdtempSync, rmSync, cpSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+test('una reserva alterada y un modelo sin configurar devuelven salida 2', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'seguimiento-evaluacion-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  for (const f of ['eval', 'src', 'scripts']) cpSync(f, join(dir, f), { recursive: true })
+  const run = (cmd) => spawnSync(process.execPath, [cmd], { cwd: dir, encoding: 'utf8' })
+  writeFileSync(join(dir, 'eval/manifest.sha256'), '')
+  const result = run('scripts/check.mjs')
+  assert.equal(result.status, 2)
+  assert.match(result.stderr, /Integridad/)
+  const missing = run('scripts/compare-local.mjs')
+  assert.equal(missing.status, 2)
+  assert.match(missing.stderr, /Se requiere un modelo local/)
+})
