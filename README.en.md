@@ -49,6 +49,10 @@ npm run test:ui
 
 The check requires 18/20 correct proposals, all ten clarifications and zero critical errors. It writes `runs/reglas.json`. Exit codes are 0 for success, 1 for missed targets or critical errors, and 2 for invalid evidence. Playwright exercises the desktop and mobile flows for two companies.
 
+### A regression that passed the Node tests
+
+[Pull request #1](https://github.com/Deividc47/orbit-seguimiento/pull/1) deliberately moved the follow-up for quote 49 from March 15 to March 16, 2027. All 18 Node tests passed and 19/20 proposals were correct. The [required check](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688829145/job/156411067798) flagged `S08` and GitHub blocked the merge. The test PR was closed without changing the [passing baseline](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688764418). Branch protection also applies to administrators.
+
 ## Optional local comparison
 
 With an installed model served by Ollama on `127.0.0.1:11434`, set `ORBIT_MODEL` to its exact name. Run `npm run check` and then `node scripts/compare-local.mjs "$ORBIT_MODEL"` on the same commit. The evaluator warms up the model and compares structured outputs by case ID. It cannot authorize tasks. The adapter was tested with simulated responses. No model benchmark was run.
