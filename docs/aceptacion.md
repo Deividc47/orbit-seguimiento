@@ -32,7 +32,7 @@ Las [solicitudes](../eval/questions.json) y la [clave](../eval/key.json) quedaro
 
 ## Verificación de la instalación
 
-Una instalación con `npm ci` en un clon local limpio pasó las 18 pruebas de Node, la evaluación y los recorridos de Norte y Sur a 1360 y 390 px. Se comprobó también el arranque real en el puerto 4322, el cambio de perfil, la persistencia de Norte y la respuesta 404 de Este. El flujo de GitHub Actions está preparado localmente. No hay ejecución remota ni publicación.
+Una instalación con `npm ci` en un clon local limpio pasó las 18 pruebas de Node, la evaluación y los recorridos de Norte y Sur a 1360 y 390 px. Se comprobó también el arranque real en el puerto 4322, el cambio de perfil, la persistencia de Norte y la respuesta 404 de Este.
 
 | Caso | Comportamiento verificado |
 | --- | --- |

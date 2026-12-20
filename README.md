@@ -1,16 +1,32 @@
 # Orbit Seguimiento
 
-[English](README.en.md) · [Comprobante en móvil](docs/comprobante-movil.png) · [Resultados y límites](docs/aceptacion.md)
+[![GitHub Actions](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml) · [English](README.en.md) · [Prueba local](#probar-en-local) · [Comprobante en móvil](docs/comprobante-movil.png) · [Informe técnico](docs/aceptacion.md)
 
-**«Vuelve a llamar el viernes por la propuesta 42».** Orbit Seguimiento prepara una tarea para la agenda comercial. El vendedor revisa la cotización, la fecha dominicana y el responsable antes de confirmar. Si la conexión se corta después de guardar, recuperar la operación devuelve el mismo comprobante.
+**«Vuelve a llamar el viernes por la propuesta 42».** El vendedor elige a Laura y revisa la fecha, la cotización y la responsable. Solo al confirmar se guarda la tarea. Si se corta la conexión justo después, puede recuperar el mismo comprobante sin duplicar la llamada en la agenda.
+
+Orbit Seguimiento es un módulo de la suite Orbit para equipos de ventas en República Dominicana. Funciona en local con **Node.js, SQLite y reglas en español**. El piloto organiza tareas pendientes. No llama a clientes ni envía mensajes.
 
 ![Vista previa de la llamada de Laura por COT-0042 con la agenda aún vacía](docs/vista-previa.png)
 
+## Qué se comprobó
+
+| Escenario | Resultado con reglas |
+| --- | ---: |
+| Solicitud completa con todos los campos correctos | **20/20** |
+| Solicitud incompleta o ambigua que pidió aclaración | **10/10** |
+| Reintento tras reabrir SQLite que devolvió el mismo comprobante | **10/10** |
+| Tareas creadas antes de confirmar | **0** |
+| Duplicados y errores críticos | **0** |
+
+Los [30 ejemplos](eval/questions.json) se diseñaron junto con la gramática. Los diez reintentos se miden por separado. El resultado sirve para detectar regresiones. La precisión con clientes reales y el ahorro de tiempo siguen pendientes de medición.
+
 ## Probar en local
 
-Desde la raíz del proyecto, con Git, Node.js 22.14 o superior y npm, ejecuta lo siguiente.
+Necesitas Git, Node.js 22.14 o superior y npm.
 
 ```sh
+git clone https://github.com/Deividc47/orbit-seguimiento.git
+cd orbit-seguimiento
 npm ci
 npm start
 ```
@@ -24,7 +40,7 @@ Abre [la agenda de Norte](http://127.0.0.1:4322). La instalación inicial puede 
 
 La captura usa el lunes 14 de diciembre de 2026 como reloj de prueba. El servidor normal calcula el día real en `America/Santo_Domingo`. Admite hoy, mañana, días de la semana y fechas ISO. Los ejemplos del 42 al 51 son cotizaciones abiertas ficticias. Una propuesta solo puede tener un pendiente. No hay eliminación ni reprogramación en el piloto.
 
-## Un módulo por instalación
+## Activación por empresa
 
 | Arranque | Caso |
 | --- | --- |
@@ -50,9 +66,11 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-En el [lote sintético](eval/questions.json), las reglas resolvieron **20/20** solicitudes completas y pidieron aclaración en **10/10** incompletas. Los diez reintentos conservaron diez altas únicas. Los casos se definieron junto con la gramática y no representan la precisión en conversaciones reales.
+[GitHub Actions](.github/workflows/check.yml) ejecuta las pruebas de Node, el control de regresiones y cuatro recorridos con Chromium para Norte y Sur, a 390 y 1360 px. Se ejecuta en cada solicitud de cambios a `main` y al actualizar esa rama.
 
-El [control](src/gate.mjs) exige al menos 18 aciertos, las diez aclaraciones y cero errores críticos. Los comandos verifican también las transacciones, los reinicios y la interfaz. `npm run check` escribe `runs/reglas.json` y devuelve `0` al aprobar, `1` por regresión y `2` por evidencia inválida. El [flujo de CI](.github/workflows/check.yml) está preparado para ejecutarse cuando se publique el proyecto.
+El [evaluador](src/gate.mjs) exige al menos **18/20** propuestas exactas, **10/10** aclaraciones y **cero errores críticos**. Si el sistema pide aclarar una solicitud válida, pierde un acierto. Si propone una fecha equivocada, el control falla aunque acierte las otras 19. También falla si hay escrituras durante la vista previa o si un reintento pierde el comprobante original.
+
+`npm run check` genera `runs/reglas.json`. Devuelve `0` al aprobar, `1` por regresión y `2` si la evidencia es inválida.
 
 ## Comparación opcional de IA
 
@@ -65,4 +83,6 @@ node scripts/compare-local.mjs "$ORBIT_MODEL"
 
 El [adaptador](src/local.mjs) envía únicamente frases ficticias al servicio local. Hace una consulta de calentamiento, compara propuestas por ID y guarda `runs/modelo.json` cuando la corrida es válida. Rechaza un modelo distinto, respuestas truncadas o intentos de invocar herramientas. Un fallo de servicio da salida 2. El modelo no accede a la agenda. **No se ha medido un modelo real en esta entrega.**
 
-La aplicación no realiza llamadas, envía mensajes ni escribe en Alcance AI. [Diseño aprobado y procedencia](docs/superpowers/specs/2026-12-20-orbit-seguimiento-design.md) · [Plan](docs/superpowers/plans/2026-12-20-orbit-seguimiento.md)
+## Documentación
+
+[Diseño y procedencia](docs/superpowers/specs/2026-12-20-orbit-seguimiento-design.md) · [Plan](docs/superpowers/plans/2026-12-20-orbit-seguimiento.md)

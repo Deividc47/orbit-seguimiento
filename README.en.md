@@ -1,16 +1,31 @@
 # Orbit Seguimiento
 
-[Español](README.md) · [Mobile receipt](docs/comprobante-movil.png) · [Evaluation report in Spanish](docs/aceptacion.md)
+[![GitHub Actions](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml) · [Español](README.md) · [Mobile receipt](docs/comprobante-movil.png) · [Evaluation report in Spanish](docs/aceptacion.md)
 
-**“Call again on Friday about quote 42.”** This local sales pilot interprets a short Spanish request, resolves the quote, date and assignee, and waits for explicit confirmation. If a response is lost, the clerk can recover the original receipt.
+**“Vuelve a llamar el viernes por la propuesta 42.”** (Call again on Friday about quote 42.) This local sales pilot interprets a short Spanish request, resolves the quote, date and assignee, and waits for explicit confirmation. If a response is lost, the clerk can recover the original receipt.
 
 ![Preview of Laura's call before the task is saved](docs/vista-previa.png)
+
+## What the pilot verifies
+
+This Orbit module runs on Node.js and SQLite. Spanish rules interpret the request. The [preview](src/desk.mjs) expires after five minutes or at the local date change, whichever comes first. A [single transaction](src/store.mjs) revalidates the task and saves it with its receipt. Unique constraints prevent duplicate operations and competing tasks for the same quote.
+
+| Scenario | Rules baseline |
+| --- | ---: |
+| Complete requests with every field correct | **20/20** |
+| Ambiguous or incomplete requests that required clarification | **10/10** |
+| Retries returning the original receipt after reopening SQLite | **10/10** |
+| Premature writes, duplicates or critical errors | **0** |
+
+The [30 synthetic requests](eval/questions.json) were written alongside the grammar. The ten retries are a separate test. These results measure regression coverage. Real-world accuracy and time savings remain unmeasured.
 
 ## Try it
 
 Use Git, Node.js 22.14+ and npm from the repository root. Installation may require a connection. The app works offline without API keys or AI services. Node 22 may warn about experimental SQLite support.
 
 ```sh
+git clone https://github.com/Deividc47/orbit-seguimiento.git
+cd orbit-seguimiento
 npm ci
 npm start
 ```
@@ -30,7 +45,7 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-The rules resolved 20/20 complete requests and requested clarification for 10/10 incomplete ones. Ten retries across database reopenings left ten unique tasks and matching receipts. These are synthetic regression fixtures written alongside the grammar. They do not establish real-world accuracy or time savings.
+[GitHub Actions](.github/workflows/check.yml) runs the suite on pull requests targeting `main` and pushes to that branch. The [evaluator](src/gate.mjs) distinguishes a missed proposal from an incorrect one. A wrong date fails the check even if the other 19 proposals are correct.
 
 The check requires 18/20 correct proposals, all ten clarifications and zero critical errors. It writes `runs/reglas.json`. Exit codes are 0 for success, 1 for missed targets or critical errors, and 2 for invalid evidence. Playwright exercises the desktop and mobile flows for two companies.
 
