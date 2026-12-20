@@ -50,6 +50,17 @@ Una instalación con `npm ci` en un clon local limpio pasó las 18 pruebas de No
 
 Las pruebas de desarrollo detectaron una inversión entre el día y la referencia. Se corrigió con capturas nombradas. La revisión independiente llevó a comprobar los campos exactos, la empresa de la base y el orden de las vistas. Para evitar que una solicitud tardía guarde después de informar que falta un comprobante, `POST /api/recover` invalida primero la vista de esa operación en memoria y lee el resultado en la misma sección síncrona. `POST /api/status` sigue siendo de solo lectura. Ninguna de las dos rutas crea tareas.
 
+## Prueba de bloqueo en GitHub
+
+La rama `main` exige una solicitud de incorporación actualizada con la rama base y el control **Orbit Seguimiento / Confirmación** de GitHub Actions. La regla incluye a administradores. No exige un segundo revisor. Los envíos forzados y la eliminación de la rama están deshabilitados.
+
+| Evidencia | Resultado |
+| --- | --- |
+| [Referencia publicada · 9cc0265](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688764418) | 18 pruebas de Node, 20/20 propuestas exactas, 10/10 aclaraciones y cuatro recorridos de navegador. Sin errores críticos. |
+| [Cambio deliberado · c839e39](https://github.com/Deividc47/orbit-seguimiento/pull/1/files) | Solo se modificó el cálculo de los lunes con fecha explícita. En `S08`, el 15 de marzo de 2027 pasó al día 16. |
+| [Control obligatorio](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688829145/job/156411067798) | Las 18 pruebas de Node pasaron. El evaluador registró 19/20 aciertos, 10/10 aclaraciones, `critical: ['S08']` y salida `1`. |
+| [Solicitud #1](https://github.com/Deividc47/orbit-seguimiento/pull/1) | Antes del cierre, GitHub informó `isDraft=false`, `mergeable=MERGEABLE`, `mergeStateStatus=BLOCKED` y `FAILURE` en el control requerido. Se cerró sin fusionar y se eliminó la rama temporal. |
+
 ## Límites
 
 El modelo opcional no se midió. No había un servicio Ollama activo en el puerto local 11434. Se verificaron el contrato de salida con respuestas simuladas, los fallos de formato, los modelos incorrectos, las respuestas truncadas y la comparación de IDs. La aplicación usa reglas y no invoca el modelo para escribir. La fecha es civil, sin hora, festivos ni calendario laboral. La agenda solo crea tareas pendientes en una instalación local individual. La siguiente validación comercial consiste en comparar tiempos y errores con el formulario equivalente según el [plan](superpowers/plans/2026-12-20-orbit-seguimiento.md#validación-con-ventas-después-del-piloto).

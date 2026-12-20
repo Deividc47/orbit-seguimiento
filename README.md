@@ -66,11 +66,15 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-[GitHub Actions](.github/workflows/check.yml) ejecuta las pruebas de Node, el control de regresiones y cuatro recorridos con Chromium para Norte y Sur, a 390 y 1360 px. Se ejecuta en cada solicitud de cambios a `main` y al actualizar esa rama.
+[GitHub Actions](.github/workflows/check.yml) ejecuta las pruebas de Node, el control de regresiones y cuatro recorridos con Chromium para Norte y Sur, a 390 y 1360 px. Cada cambio a `main` requiere una solicitud de incorporación y debe superar el control, incluso para administradores.
 
 El [evaluador](src/gate.mjs) exige al menos **18/20** propuestas exactas, **10/10** aclaraciones y **cero errores críticos**. Si el sistema pide aclarar una solicitud válida, pierde un acierto. Si propone una fecha equivocada, el control falla aunque acierte las otras 19. También falla si hay escrituras durante la vista previa o si un reintento pierde el comprobante original.
 
 `npm run check` genera `runs/reglas.json`. Devuelve `0` al aprobar, `1` por regresión y `2` si la evidencia es inválida.
+
+### Cómo se bloqueó una fecha incorrecta
+
+En la [prueba de bloqueo #1](https://github.com/Deividc47/orbit-seguimiento/pull/1), un cambio temporal movió la llamada de la cotización 49 del 15 al 16 de marzo de 2027. Pasaron las 18 pruebas de Node y se alcanzaron 19/20 aciertos. El [control obligatorio](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688829145/job/156411067798) detectó la fecha incorrecta en `S08` y GitHub bloqueó la fusión. La solicitud se cerró sin alterar [la versión aprobada](https://github.com/Deividc47/orbit-seguimiento/actions/runs/50688764418).
 
 ## Comparación opcional de IA
 
