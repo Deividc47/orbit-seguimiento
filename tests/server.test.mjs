@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { createApp } from '../server.mjs'
+import { openStore } from '../src/store.mjs'
+test('aislamiento HTTP y reintento concurrente', async (t) => {
+  let opened = 0
+  async function start(name) {
+    const server = createApp(name, {
+      open: () => {
+        opened++
+        return openStore(':memory:')
+      },
+      html: 'demo',
+    })
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    t.after(() => server.close())
+    const origin = 'http://127.0.0.1:' + server.address().port
+    const page = await fetch(origin)
+    const headers = {
+      origin,
+      'content-type': 'application/json',
+      'x-orbit-instance': page.headers.get('x-orbit-instance'),
+      'x-orbit-tab': page.headers.get('x-orbit-tab'),
+    }
+    assert.equal((await fetch(origin + '/private/norte.sqlite')).status, 404)
+    return (path, body = {}, extra = {}) =>
+      fetch(origin + '/api/' + path, {
+        method: 'POST',
+        headers: { ...headers, ...extra },
+        body: JSON.stringify(body),
+      })
+  }
+  const denied = await start('este')
+  assert.equal((await denied('agenda')).status, 404)
+  assert.equal(opened, 0)
+  const a = await start('norte'),
+    b = await start('sur')
+  const req = { text: 'Llama mañana por la propuesta 51', owner: 'norte-u1', seq: 1 }
+  assert.equal((await a('preview', { ...req, company: 'sur' })).status, 400)
+  assert.equal((await a('preview', req, { origin: 'https://example.org' })).status, 403)
+  assert.equal((await a('preview', req, { 'x-orbit-instance': 'otra' })).status, 409)
+  assert.equal((await a('preview', { ...req, text: 'x'.repeat(5000) })).status, 413)
+  assert.equal((await a('preview', req, { 'content-type': 'text/plain' })).status, 415)
+  const { op } = await (await a('preview', req)).json()
+  assert.ok(op)
+  assert.equal((await a('confirm', { op, date: '2027-01-01' })).status, 400)
+  assert.equal((await (await b('confirm', { op })).json()).state, 'conflict')
+  assert.deepEqual((await (await a('agenda')).json()).tasks, [])
+  const send = async () => (await a('confirm', { op })).json()
+  const [x, y] = await Promise.all([send(), send()])
+  assert.ok(x.taskId)
+  assert.deepEqual(x, y)
+  assert.equal((await (await b('status', { op })).json()).state, 'not_found')
+  assert.equal((await (await a('agenda')).json()).tasks.length, 1)
+  const sur = await (await b('preview', { ...req, owner: 'sur-u1' })).json()
+  assert.equal(sur.task.quoteId, 'sur-q9')
+  assert.equal((await (await b('agenda')).json()).tasks.length, 0)
+})
