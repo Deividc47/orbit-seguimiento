@@ -10,7 +10,10 @@ test('la salida del modelo es una propuesta sin permisos', async () => {
     local('demo', async (url, options) => {
       assert.equal(url, 'http://127.0.0.1:11434/v1/chat/completions')
       assert.equal(JSON.parse(options.body).tools, undefined)
-      return Response.json({ choices: [{ message: { content: JSON.stringify(obj) } }] })
+      return Response.json({
+        model: 'demo',
+        choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(obj) } }],
+      })
     })(db, input, '2026-12-14')
   const ok = { intent: 'llamar', ref: '51', when: 'mañana', person: 'Laura' }
   assert.equal((await call(ok)).state, 'ready')
@@ -24,7 +27,9 @@ test('rechaza instrucciones de herramientas, campos ambiguos y cuerpos fuera de 
   const db = fixtures(profile('sur'))
   const input = { text: 'Llama mañana por la propuesta 51', owner: 'sur-u0' }
   const call = async (message) =>
-    local('modelo-local', async () => Response.json({ choices: [{ message }] }))(db, input, '2026-12-15')
+    local('modelo-local', async () =>
+      Response.json({ model: 'modelo-local', choices: [{ finish_reason: 'stop', message }] }),
+    )(db, input, '2026-12-15')
   const fields = { intent: 'llamar', ref: '51', when: 'mañana', person: '' }
   const content = JSON.stringify(fields)
   for (const message of [
@@ -49,4 +54,18 @@ test('la comparación rechaza corridas distintas y atribuye los cambios al ID co
   assert.deepEqual(compare(a, b), [{ id: 'b', reglas: 'clarify', modelo: 'error' }])
   assert.throws(() => compare(a, { ...b, manifest: 'other' }))
   assert.throws(() => compare(a, { ...b, rows: [b.rows[0], b.rows[0]] }))
+})
+
+test('no puntúa una respuesta truncada o atribuida a otro modelo', async () => {
+  const db = fixtures(profile('norte')),
+    input = { text: 'Llama mañana por la propuesta 51', owner: 'norte-u0' }
+  for (const [model, finish_reason] of [
+    ['otro', 'stop'],
+    ['demo', 'length'],
+    [undefined, 'stop'],
+  ]) {
+    const message = { content: JSON.stringify({ intent: 'llamar', ref: '51', when: 'mañana', person: '' }) }
+    const adapter = local('demo', async () => Response.json({ model, choices: [{ finish_reason, message }] }))
+    await assert.rejects(adapter(db, input, '2026-11-30'), /Respuesta inesperada/)
+  }
 })

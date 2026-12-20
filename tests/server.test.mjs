@@ -60,3 +60,36 @@ test('aislamiento HTTP y reintento concurrente', async (t) => {
   assert.equal(sur.task.quoteId, 'sur-q9')
   assert.equal((await (await b('agenda')).json()).tasks.length, 0)
 })
+
+test('tras recargar, recuperar una operación pendiente impide un alta tardía', async (t) => {
+  const store = openStore(':memory:', 'norte')
+  const s = createApp('norte', { open: () => store, html: 'demo' }).listen(0, '127.0.0.1')
+  await once(s, 'listening')
+  t.after(() => s.close())
+  const origin = 'http://127.0.0.1:' + s.address().port
+  async function tab() {
+    const page = await fetch(origin)
+    const headers = {
+      origin,
+      'content-type': 'application/json',
+      'x-orbit-tab': page.headers.get('x-orbit-tab'),
+      'x-orbit-instance': page.headers.get('x-orbit-instance'),
+    }
+    return async (path, body) =>
+      (await fetch(origin + '/api/' + path, { method: 'POST', headers, body: JSON.stringify(body) })).json()
+  }
+  const first = await tab(),
+    second = await tab()
+  const data = { text: 'Llama mañana por la propuesta 48', owner: 'norte-u1', seq: 1 }
+  const { op } = await first('preview', data)
+  assert.ok(op)
+  assert.equal((await second('recover', { op })).state, 'not_found')
+  assert.equal((await first('confirm', { op })).state, 'conflict')
+  assert.deepEqual(store.counts(), [0, 0])
+  const next = await first('preview', { ...data, seq: 2 })
+  assert.equal((await second('status', { op: next.op })).state, 'not_found')
+  const result = await first('confirm', { op: next.op })
+  assert.equal(result.state, 'saved')
+  assert.deepEqual(await second('recover', { op: next.op }), result)
+  assert.deepEqual(store.counts(), [1, 1])
+})

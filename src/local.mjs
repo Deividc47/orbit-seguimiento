@@ -40,7 +40,10 @@ export function local(model, send = fetch) {
     const data = await readJSON(res.body)
     const msg = data.choices?.[0]?.message
     if (
-      data.choices?.length !== 1 ||
+      data.model !== model ||
+      !Array.isArray(data.choices) ||
+      data.choices.length !== 1 ||
+      data.choices[0]?.finish_reason !== 'stop' ||
       !msg ||
       typeof msg.content !== 'string' ||
       msg.tool_calls?.length ||

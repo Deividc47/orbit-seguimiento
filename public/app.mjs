@@ -8,7 +8,7 @@ const form = $('form'),
 const reasons = {
   instruccion:
     'Escribe una sola llamada con fecha y cotización. Por ejemplo, «Llama mañana por la propuesta 43».',
-  fecha: 'Usa hoy, mañana, un día distinto al de hoy o una fecha válida como 2027-03-15.',
+  fecha: 'Usa hoy, mañana, un día distinto al de hoy o una fecha válida en formato AAAA-MM-DD.',
   cotizacion: 'Comprueba la referencia. Las cotizaciones de ejemplo van del 42 al 51.',
   responsable:
     '¿Quién hará la llamada? Selecciona a Laura o a Luis. Si indicas un nombre en la solicitud, debe coincidir.',
@@ -159,7 +159,6 @@ async function finish(path, op) {
         node('small', 'Comprobante · ' + r.taskId),
       )
     else {
-      post('cancel', { seq: ++seq }).catch(() => {})
       show(
         r.state,
         r.state === 'not_found'
@@ -171,7 +170,9 @@ async function finish(path, op) {
   } catch (e) {
     show(
       'pending',
-      'Resultado pendiente. Comprueba la conexión y consulta el resultado antes de volver a preparar.',
+      e.message.startsWith('Recarga')
+        ? e.message + ' El comprobante sigue pendiente.'
+        : 'Resultado pendiente. Comprueba la conexión y consulta el resultado antes de volver a preparar.',
     )
   }
 }
@@ -184,10 +185,10 @@ $('#confirm').onclick = () => {
   }
   finish('confirm', view)
 }
-$('#recover').onclick = () => finish('status', sessionStorage.getItem(key))
+$('#recover').onclick = () => finish('recover', sessionStorage.getItem(key))
 try {
   const pending = sessionStorage.getItem(key)
-  if (pending) finish('status', pending)
+  if (pending) finish('recover', pending)
   else list()
 } catch {
   show('error', 'Habilita el almacenamiento de sesión y recarga la página.')

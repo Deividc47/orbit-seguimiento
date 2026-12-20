@@ -14,6 +14,7 @@ const routes = new Map([
   ['/api/cancel', ['seq']],
   ['/api/confirm', ['op']],
   ['/api/status', ['op']],
+  ['/api/recover', ['op']],
   ['/api/agenda', []],
 ])
 export function createApp(name, { open = local, html, clock = Date.now } = {}) {
@@ -84,11 +85,19 @@ export function createApp(name, { open = local, html, clock = Date.now } = {}) {
         ('op' in x && (typeof x.op !== 'string' || !/^[a-f0-9-]{36}$/.test(x.op)))
       )
         return send(400)
+      // The tab may have expired while the request body was arriving.
+      if (tabs.get(req.headers['x-orbit-tab']) !== tab) return send(409)
       switch (req.url) {
         case '/api/preview':
           return send(200, d.preview(tab, x))
         case '/api/cancel':
           return send(200, d.cancel(tab, x.seq))
+        case '/api/recover': {
+          // No await between retiring the original view and reading the receipt.
+          // A delayed confirm can no longer commit after this returns not_found.
+          for (const session of tabs.values()) if (session.view?.op === x.op) session.view = null
+          return send(200, d.status(x.op))
+        }
         case '/api/status':
           return send(200, d.status(x.op))
         case '/api/agenda':
