@@ -4,9 +4,9 @@ import { today, parse } from './parse.mjs'
 import { propose, resolve } from './proposal.mjs'
 const conflict = () => ({ state: 'conflict' })
 export function desk(p, data, s, clock = Date.now) {
-  if (!p.enabled || p.company !== data.company) throw Error('Instalación')
+  if (!p.enabled || p.company !== data.company || p.company !== s.company) throw Error('Instalación')
   function cancel(tab, seq) {
-    if (seq <= (tab.seq ?? 0)) return conflict()
+    if (!Number.isSafeInteger(seq) || seq <= (tab.seq ?? 0)) return conflict()
     tab.seq = seq
     tab.view = null
     return { state: 'cancelled' }

@@ -9,7 +9,7 @@ test('aislamiento HTTP y reintento concurrente', async (t) => {
     const server = createApp(name, {
       open: () => {
         opened++
-        return openStore(':memory:')
+        return openStore(':memory:', name)
       },
       html: 'demo',
     })
@@ -43,6 +43,8 @@ test('aislamiento HTTP y reintento concurrente', async (t) => {
   assert.equal((await a('preview', req, { 'x-orbit-instance': 'otra' })).status, 409)
   assert.equal((await a('preview', { ...req, text: 'x'.repeat(5000) })).status, 413)
   assert.equal((await a('preview', req, { 'content-type': 'text/plain' })).status, 415)
+  assert.equal((await a('preview', { owner: 'norte-u0', 'seq,text': 'x' })).status, 400)
+  assert.equal((await a('agenda', { '': true })).status, 400)
   const { op } = await (await a('preview', req)).json()
   assert.ok(op)
   assert.equal((await a('confirm', { op, date: '2027-01-01' })).status, 400)

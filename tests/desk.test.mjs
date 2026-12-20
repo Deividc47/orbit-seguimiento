@@ -6,7 +6,7 @@ import { desk } from '../src/desk.mjs'
 test('autorizar exactamente una operación', (t) => {
   const p = profile('norte'),
     data = fixtures(p),
-    s = openStore(':memory:')
+    s = openStore(':memory:', 'norte')
   t.after(() => s.close())
   let time = Date.parse('2026-12-11T12:00Z')
   const d = desk(p, data, s, () => time),
@@ -17,6 +17,7 @@ test('autorizar exactamente una operación', (t) => {
   const old = prepare(1)
   assert.equal(d.confirm(other, old.op).state, 'conflict')
   d.cancel(tab, 2)
+  assert.equal(d.cancel(tab, undefined).state, 'conflict')
   assert.equal(prepare(1).state, 'conflict')
   assert.equal(d.confirm(tab, old.op).state, 'conflict')
   const expired = prepare(3)
@@ -43,4 +44,10 @@ test('autorizar exactamente una operación', (t) => {
   assert.deepEqual(desk(p, data, s).status(v.op), r)
   assert.equal(d.status(old.op).state, 'not_found')
   assert.deepEqual(s.counts(), [1, 1])
+})
+test('la agenda no puede prestar su almacén a otra empresa', (t) => {
+  const p = profile('sur'),
+    s = openStore(':memory:', 'norte')
+  t.after(() => s.close())
+  assert.throws(() => desk(p, fixtures(p), s), /Instalación/)
 })

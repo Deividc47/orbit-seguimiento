@@ -7,14 +7,14 @@ import { openStore } from './src/store.mjs'
 import { desk } from './src/desk.mjs'
 function local(company) {
   mkdirSync('private', { recursive: true })
-  return openStore('private/' + company + '.sqlite')
+  return openStore('private/' + company + '.sqlite', company)
 }
 const routes = new Map([
-  ['/api/preview', 'owner,seq,text'],
-  ['/api/cancel', 'seq'],
-  ['/api/confirm', 'op'],
-  ['/api/status', 'op'],
-  ['/api/agenda', ''],
+  ['/api/preview', ['owner', 'seq', 'text']],
+  ['/api/cancel', ['seq']],
+  ['/api/confirm', ['op']],
+  ['/api/status', ['op']],
+  ['/api/agenda', []],
 ])
 export function createApp(name, { open = local, html, clock = Date.now } = {}) {
   const p = profile(name)
@@ -72,11 +72,13 @@ export function createApp(name, { open = local, html, clock = Date.now } = {}) {
       } catch {
         return send(400)
       }
+      const fields = routes.get(req.url)
       if (
         !x ||
         typeof x !== 'object' ||
         Array.isArray(x) ||
-        Object.keys(x).sort().join() !== routes.get(req.url) ||
+        Object.keys(x).length !== fields.length ||
+        fields.some((key) => !Object.hasOwn(x, key)) ||
         ('seq' in x && (!Number.isSafeInteger(x.seq) || x.seq < 1)) ||
         ('text' in x && (typeof x.text !== 'string' || x.text.length > 300 || typeof x.owner !== 'string')) ||
         ('op' in x && (typeof x.op !== 'string' || !/^[a-f0-9-]{36}$/.test(x.op)))

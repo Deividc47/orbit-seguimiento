@@ -7,8 +7,8 @@ import { openStore } from '../src/store.mjs'
 test('atomicidad, doble conexión y recuperación', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'seguimiento-')),
     file = join(dir, 'norte.sqlite')
-  const a = openStore(file),
-    b = openStore(file)
+  const a = openStore(file, 'norte'),
+    b = openStore(file, 'norte')
   t.after(() => {
     a.close()
     b.close()
@@ -33,7 +33,8 @@ test('atomicidad, doble conexión y recuperación', (t) => {
   assert.deepEqual(b.save('op', fail), r)
   assert.equal(b.save('distinta', view).state, 'conflict')
   assert.deepEqual(a.counts(), [1, 1])
-  const c = openStore(file)
+  assert.throws(() => openStore(file, 'sur'), /empresa/)
+  const c = openStore(file, 'norte')
   try {
     assert.deepEqual(c.receipt('op'), r)
   } finally {

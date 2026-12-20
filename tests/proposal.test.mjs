@@ -14,6 +14,7 @@ test('resuelve referencias dentro del perfil', () => {
   for (const id of ['52', '53', '54', '55', '9']) assert.notEqual(ask(id).state, 'ready')
   for (const owner of ['sur-u0', 'norte-u2', 'norte-u1'])
     assert.notEqual(ask('51', owner, ', responsable Laura').state, 'ready')
+  assert.equal(ask('55').reason, 'pendiente')
   assert.deepEqual(db, before)
   assert.equal(propose(p, db, { text: '¿Qué garantía tengo?', owner: '' }, '2026-11-30').state, 'read')
   const sur = profile('sur')

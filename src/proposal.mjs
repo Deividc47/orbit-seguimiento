@@ -8,8 +8,9 @@ export function resolve(db, parts, owner, day) {
   const matches = db.quotes.filter((q) => q.number === num)
   if (matches.length !== 1) return clarify('cotizacion')
   const q = matches[0]
-  if (q.archived || q.customerArchived || q.follow || !['sent', 'draft'].includes(q.status))
+  if (q.archived || q.customerArchived || !['sent', 'draft'].includes(q.status))
     return { state: 'blocked', reason: 'no_disponible' }
+  if (q.follow) return { state: 'blocked', reason: 'pendiente' }
   const date = resolveDay(when, day)
   if (!date) return clarify('fecha')
   if (!owner && !person) return clarify('responsable')
