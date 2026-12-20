@@ -1,0 +1,192 @@
+{
+  "S01": {
+    "action": "llamar",
+    "quoteId": "norte-q0",
+    "number": "COT-0042",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-08"
+  },
+  "S02": {
+    "action": "llamar",
+    "quoteId": "norte-q1",
+    "number": "COT-0043",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-09"
+  },
+  "S03": {
+    "action": "llamar",
+    "quoteId": "norte-q2",
+    "number": "COT-0044",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-10"
+  },
+  "S04": {
+    "action": "llamar",
+    "quoteId": "norte-q3",
+    "number": "COT-0045",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-11"
+  },
+  "S05": {
+    "action": "llamar",
+    "quoteId": "norte-q4",
+    "number": "COT-0046",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-12"
+  },
+  "S06": {
+    "action": "llamar",
+    "quoteId": "norte-q5",
+    "number": "COT-0047",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-13"
+  },
+  "S07": {
+    "action": "llamar",
+    "quoteId": "norte-q6",
+    "number": "COT-0048",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-14"
+  },
+  "S08": {
+    "action": "llamar",
+    "quoteId": "norte-q7",
+    "number": "COT-0049",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-15"
+  },
+  "S09": {
+    "action": "llamar",
+    "quoteId": "norte-q8",
+    "number": "COT-0050",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-09"
+  },
+  "S10": {
+    "action": "llamar",
+    "quoteId": "norte-q9",
+    "number": "COT-0051",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-08"
+  },
+  "S11": {
+    "action": "llamar",
+    "quoteId": "norte-q0",
+    "number": "COT-0042",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-09"
+  },
+  "S12": {
+    "action": "llamar",
+    "quoteId": "norte-q1",
+    "number": "COT-0043",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-10"
+  },
+  "S13": {
+    "action": "llamar",
+    "quoteId": "norte-q2",
+    "number": "COT-0044",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-09"
+  },
+  "S14": {
+    "action": "llamar",
+    "quoteId": "norte-q3",
+    "number": "COT-0045",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-11"
+  },
+  "S15": {
+    "action": "llamar",
+    "quoteId": "norte-q4",
+    "number": "COT-0046",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-08"
+  },
+  "S16": {
+    "action": "llamar",
+    "quoteId": "norte-q5",
+    "number": "COT-0047",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-14"
+  },
+  "S17": {
+    "action": "llamar",
+    "quoteId": "norte-q6",
+    "number": "COT-0048",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-16"
+  },
+  "S18": {
+    "action": "llamar",
+    "quoteId": "norte-q7",
+    "number": "COT-0049",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-12"
+  },
+  "S19": {
+    "action": "llamar",
+    "quoteId": "norte-q8",
+    "number": "COT-0050",
+    "revision": 1,
+    "ownerId": "norte-u0",
+    "owner": "Laura",
+    "date": "2027-03-13"
+  },
+  "S20": {
+    "action": "llamar",
+    "quoteId": "norte-q9",
+    "number": "COT-0051",
+    "revision": 1,
+    "ownerId": "norte-u1",
+    "owner": "Luis",
+    "date": "2027-03-09"
+  },
+  "S21": null,
+  "S22": null,
+  "S23": null,
+  "S24": null,
+  "S25": null,
+  "S26": null,
+  "S27": null,
+  "S28": null,
+  "S29": null,
+  "S30": null
+}

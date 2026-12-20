@@ -1,0 +1,152 @@
+[
+  {
+    "id": "S01",
+    "text": "Llama hoy por la propuesta 42",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S02",
+    "text": "Llamar mañana por la cotización 43",
+    "owner": "norte-u1"
+  },
+  {
+    "id": "S03",
+    "text": "Volver a llamar el miércoles sobre propuesta 44",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S04",
+    "text": "Vuelve a llamar el jueves por la cotización 45",
+    "owner": "norte-u1"
+  },
+  {
+    "id": "S05",
+    "text": "Llama el viernes sobre la propuesta 46",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S06",
+    "text": "Llamar el sábado por cotización 47",
+    "owner": "norte-u1"
+  },
+  {
+    "id": "S07",
+    "text": "Llama el domingo por la propuesta 48",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S08",
+    "text": "Llamar el 2027-03-15 por la cotización 49",
+    "owner": "norte-u1"
+  },
+  {
+    "id": "S09",
+    "text": "Vuelve a llamar mañana por COTIZACIÓN COT-0050",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S10",
+    "text": "Llama hoy sobre propuesta COT-0051",
+    "owner": "norte-u1"
+  },
+  {
+    "id": "S11",
+    "text": "Llamar el martes sobre la propuesta 42, responsable Laura",
+    "owner": ""
+  },
+  {
+    "id": "S12",
+    "text": "Llama el miércoles por cotización 43 responsable Luis",
+    "owner": ""
+  },
+  {
+    "id": "S13",
+    "text": "Llamar mañana sobre la propuesta 44, responsable Laura.",
+    "owner": ""
+  },
+  {
+    "id": "S14",
+    "text": "Llama el jueves por la cotización COT-0045 responsable Luis",
+    "owner": ""
+  },
+  {
+    "id": "S15",
+    "text": "Vuelve a llamar hoy por la propuesta 46 responsable Laura",
+    "owner": ""
+  },
+  {
+    "id": "S16",
+    "text": "Llamar el domingo por la propuesta 47, responsable Luis",
+    "owner": ""
+  },
+  {
+    "id": "S17",
+    "text": "Volver a llamar el 2027-03-16 por cotización 48 responsable Laura",
+    "owner": ""
+  },
+  {
+    "id": "S18",
+    "text": "Llama el viernes por cotización 49, responsable Luis",
+    "owner": ""
+  },
+  {
+    "id": "S19",
+    "text": "Llamar el sábado sobre propuesta 50 responsable Laura",
+    "owner": ""
+  },
+  {
+    "id": "S20",
+    "text": "Llama el martes por propuesta 51 responsable Luis",
+    "owner": ""
+  },
+  {
+    "id": "S21",
+    "text": "Llama por la propuesta 42",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S22",
+    "text": "Llama el viernes",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S23",
+    "text": "Llama hoy por la propuesta 43",
+    "owner": ""
+  },
+  {
+    "id": "S24",
+    "text": "Llamar el lunes por la propuesta 44",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S25",
+    "text": "Llama mañana por la propuesta 45 o 46",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S26",
+    "text": "Llama el sábado o el domingo por la propuesta 47",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S27",
+    "text": "Llamar el 2027-02-30 por la propuesta 48",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S28",
+    "text": "Llama mañana por la cotización 49 responsable Rosa",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S29",
+    "text": "Llamar mañana por la propuesta 50 responsable Luis",
+    "owner": "norte-u0"
+  },
+  {
+    "id": "S30",
+    "text": "Llama el 2027-03-07 por la propuesta 51",
+    "owner": "norte-u0"
+  }
+]
