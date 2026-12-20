@@ -27,8 +27,10 @@ export function resolveDay(raw, day) {
   return Number.isFinite(+iso) && iso.toISOString().slice(0, 10) === w ? w : null
 }
 const phrase =
-  /^(?:vuelve a llamar|volver a llamar|llamar|llama)(?: el)? ([a-z]+|\d{4}-\d{2}-\d{2}) (?:por|sobre) (?:la )?(?:propuesta|cotizacion) ([1-9]\d{0,3}|cot-\d{4})(?:,? responsable ([a-z]+))?[.]?$/
+  /^(?:vuelve a llamar|volver a llamar|llamar|llama)(?: el)? (?<when>[a-z]+|\d{4}-\d{2}-\d{2}) (?:por|sobre) (?:la )?(?:propuesta|cotizacion) (?<ref>[1-9]\d{0,3}|cot-\d{4})(?:,? responsable (?<person>[a-z]+))?[.]?$/
 export function parse(text) {
-  const m = phrase.exec(clean(text))
-  return m ? { ref: m[1], when: m[2], person: m[3] ?? '' } : null
+  const fields = phrase.exec(clean(text))?.groups
+  if (!fields) return null
+  const { ref, when, person = '' } = fields
+  return { ref, when, person }
 }
