@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-DO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbit Seguimiento · Agenda comercial</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-instance="INSTANCE" data-tab="TAB_ID" data-company="COMPANY">
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" fill="#3158dc" />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="21"
+              ry="7"
+              transform="rotate(-35 20 20)"
+              fill="none"
+              stroke="#708fff"
+              stroke-width="2.6"
+            />
+            <circle cx="32" cy="8" r="3" fill="#14368c" /></svg
+          >Orbit <span>Seguimiento</span>
+        </div>
+        <div class="company"><span>Empresa</span> <strong>COMPANY</strong></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">VENTAS</div>
+          <h1>Seguimiento de cotizaciones</h1>
+          <p>Prepara una llamada y revisa los datos antes de guardarla en la agenda.</p>
+        </div>
+        <div class="zone"><span id="today"></span>Santo Domingo · RD</div>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>
+            <span class="icon"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5Z"
+                />
+                <path d="M13 3c4 0 8 4 8 8M13 7c2 0 4 2 4 4" /></svg></span
+            >Nueva llamada
+          </h2>
+          <form autocomplete="off">
+            <label for="text">Solicitud</label>
+            <textarea id="text" maxlength="300" required rows="3" aria-describedby="help">
+Vuelve a llamar el viernes por la propuesta 42</textarea
+            >
+            <p id="help">Prueba con una cotización del 42 al 51.</p>
+            <div class="examples">
+              <button type="button" data-demo="next">Mañana</button
+              ><button type="button" data-demo="incomplete">Sin fecha</button
+              ><button type="button" data-demo="read">Consultar garantía</button>
+            </div>
+            <label for="owner">Responsable</label>
+            <select id="owner">
+              <option value="">Selecciona una persona</option>
+              <option value="COMPANY-u0">Laura</option>
+              <option value="COMPANY-u1">Luis</option>
+            </select>
+            <button id="prepare">
+              Preparar seguimiento <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </form>
+          <output role="status" aria-live="polite" tabindex="-1"></output>
+          <div class="actions">
+            <button id="cancel" class="secondary" hidden>Cancelar</button
+            ><button id="confirm" hidden>Confirmar y crear tarea</button
+            ><button id="recover" hidden>Consultar resultado</button>
+          </div>
+        </article>
+        <article class="agenda">
+          <div class="row">
+            <h2>
+              <span class="icon"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" height="16" width="18" rx="3" />
+                  <path d="M7 3v4m10-4v4M3 10h18M7 15l3 3 6-5" /></svg></span
+              >Agenda de llamadas <span id="count"></span>
+            </h2>
+            <button id="refresh" title="Actualizar agenda" aria-label="Actualizar agenda">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 4v6h-6m-12 10v-6h6m11.5-4A9 9 0 0 0 4 7m-.5 7A9 9 0 0 0 20 17" />
+              </svg>
+            </button>
+          </div>
+          <div id="empty" hidden>
+            <svg class="art" viewBox="0 0 250 150" aria-hidden="true">
+              <circle cx="122" cy="74" r="70" fill="#f2f6ff" />
+              <ellipse
+                cx="125"
+                cy="80"
+                rx="114"
+                ry="36"
+                transform="rotate(-14 125 80)"
+                fill="none"
+                stroke="#a0baef"
+                stroke-dasharray="4 5"
+              />
+              <circle cx="29" cy="82" r="5" fill="#7196f6" />
+              <circle cx="213" cy="83" r="3" fill="#4e7eff" />
+              <path
+                fill="#79aecb"
+                d="m66 22 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm129 0 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"
+              />
+              <g transform="rotate(-8 125 80)">
+                <rect x="74" y="34" width="102" height="88" rx="12" fill="#cfdefa" />
+                <rect
+                  x="74"
+                  y="28"
+                  width="102"
+                  height="88"
+                  rx="12"
+                  fill="white"
+                  stroke="#97b6f6"
+                  stroke-width="2"
+                />
+                <path d="M74 54V40Q74 28 86 28h78q12 0 12 12v14Z" fill="#3158dc" />
+                <path d="M98 20v16m53-16v16" stroke-width="6" stroke-linecap="round" stroke="#162e70" />
+                <path
+                  d="M91 68h68M91 83h68M91 98h68"
+                  stroke-width="7"
+                  stroke="#d9e6ff"
+                  stroke-dasharray="10 9"
+                />
+                <path d="M110 83h10" stroke-width="7" stroke="#517aea" />
+              </g>
+              <circle cx="167" cy="104" r="23" fill="#09846c" stroke="white" stroke-width="4" />
+              <path
+                d="m157 104 7 7 13-14"
+                fill="none"
+                stroke="white"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h3>Sin llamadas pendientes</h3>
+            <p>Cuando confirmes un seguimiento, verás aquí la fecha, la cotización y el responsable.</p>
+          </div>
+          <p id="notice" role="status"></p>
+          <ul></ul>
+        </article>
+      </div>
+      <footer>
+        Demo local · Datos ficticios · Solo se registran tareas. No se realizan llamadas ni se envían
+        mensajes.
+      </footer>
+    </main>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

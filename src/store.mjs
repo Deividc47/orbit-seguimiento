@@ -17,11 +17,11 @@ export function openStore(file, company) {
     throw Error('La agenda corresponde a otra empresa')
   }
   function receipt(op) {
-    const r = db.prepare('SELECT task,savedAt FROM receipts WHERE op=?').get(op)
-    return r ? { state: 'saved', op, taskId: r.task, savedAt: r.savedAt } : null
+    const r = db.prepare('SELECT task,savedAt,body FROM receipts JOIN tasks ON task=id WHERE op=?').get(op)
+    return r ? { state: 'saved', op, taskId: r.task, savedAt: r.savedAt, task: JSON.parse(r.body) } : null
   }
   const exists = (id) => !!db.prepare('SELECT 1 FROM tasks WHERE quote=?').get(id)
-  function save(op, revalidate, hook = () => {}) {
+  function save(op, revalidate, { hook = () => {}, clock = Date.now } = {}) {
     db.exec('BEGIN IMMEDIATE')
     try {
       let result = receipt(op)
@@ -37,7 +37,7 @@ export function openStore(file, company) {
             JSON.stringify(task),
           )
           hook()
-          db.prepare('INSERT INTO receipts VALUES(?,?,?)').run(op, id, new Date().toISOString())
+          db.prepare('INSERT INTO receipts VALUES(?,?,?)').run(op, id, new Date(clock()).toISOString())
           result = receipt(op)
         }
       }

@@ -24,12 +24,16 @@ export function desk(p, data, s, clock = Date.now) {
   }
   function confirm(tab, op) {
     const v = tab.view
-    const result = s.save(op, () => {
-      const now = clock()
-      if (!v || v.op !== op || now >= v.until || today(now) !== v.day) return null
-      const r = resolve(data, v.parts, v.owner, v.day)
-      return isDeepStrictEqual(r.task, v.task) ? v.task : null
-    })
+    const result = s.save(
+      op,
+      () => {
+        const now = clock()
+        if (!v || v.op !== op || now >= v.until || today(now) !== v.day) return null
+        const r = resolve(data, v.parts, v.owner, v.day)
+        return isDeepStrictEqual(r.task, v.task) ? v.task : null
+      },
+      { clock },
+    )
     if (v?.op === op) tab.view = null
     return result
   }

@@ -26,7 +26,7 @@ test('atomicidad, doble conexión y recuperación', (t) => {
   const fail = () => {
     throw Error('corte')
   }
-  assert.throws(() => a.save('op', view, fail), /corte/)
+  assert.throws(() => a.save('op', view, { hook: fail }), /corte/)
   assert.deepEqual(b.counts(), [0, 0])
   const r = a.save('op', view)
   assert.equal(r.state, 'saved')

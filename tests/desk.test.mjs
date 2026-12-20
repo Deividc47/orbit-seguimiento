@@ -39,6 +39,7 @@ test('autorizar exactamente una operación', (t) => {
     otherView = d.preview(other, { ...input, seq: 1 })
   const r = d.confirm(tab, v.op)
   assert.equal(r.state, 'saved')
+  assert.equal(r.savedAt, new Date(time).toISOString())
   assert.deepEqual(d.confirm(tab, v.op), r)
   assert.equal(d.confirm(other, otherView.op).state, 'conflict')
   assert.deepEqual(desk(p, data, s).status(v.op), r)
