@@ -1,0 +1,1 @@
+export const app=["orbit-seguimiento", "Orbit Seguimiento", "Deja la próxima llamada en agenda.", "Plan the next call.", "Asigna la propuesta a una persona y confirma la fecha antes de guardarla.", "Assign the quote and confirm the date before saving the task.", "M6 5h12a3 3 0 0 1 3 3v11H3V8a3 3 0 0 1 3-3M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4", "#5346df"]
