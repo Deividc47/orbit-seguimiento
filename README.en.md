@@ -1,5 +1,17 @@
 # Orbit Seguimiento
 
+## Web pilot 1.0
+
+[Try in English](https://orbit-seguimiento-dc.vercel.app/?lang=en) · [Demo en español](https://orbit-seguimiento-dc.vercel.app/?lang=es) · [Open in the Orbi Suite service case](https://orbi-suite-dc.vercel.app/tools/orbit-seguimiento/?lang=en)
+
+Enter “Call tomorrow about quote 42”, choose an assignee and confirm. A second confirmation keeps the original pending call. Mark it done in the schedule. Dates use Santo Domingo time.
+
+Use fictional data. Each domain keeps its own results in the browser. To combine all six summaries and download the case as JSON, open the tool inside Orbi Suite.
+
+Build with Node.js 22.23.4, `npm ci` and `npm run build:web`. Deploy only `dist-web/`. Run `npm test` to verify the rules. The guide below covers the full local installation.
+
+<img src="docs/web-1-en.png" alt="Orbit Seguimiento web pilot" width="340">
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml) · [Español](README.md) · [Mobile receipt](docs/comprobante-movil.png) · [Evaluation report in Spanish](docs/aceptacion.md)
 
 **“Vuelve a llamar el viernes por la propuesta 42.”** (Call again on Friday about quote 42.) This local sales pilot interprets a short Spanish request, resolves the quote, date and assignee, and waits for explicit confirmation. If a response is lost, the clerk can recover the original receipt.

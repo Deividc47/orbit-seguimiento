@@ -1,5 +1,17 @@
 # Orbit Seguimiento
 
+## Piloto web 1.0
+
+[Probar en español](https://orbit-seguimiento-dc.vercel.app/?lang=es) · [English demo](https://orbit-seguimiento-dc.vercel.app/?lang=en) · [Usar en el expediente de Orbi Suite](https://orbi-suite-dc.vercel.app/tools/orbit-seguimiento/?lang=es)
+
+Escribe «Llamar mañana por la propuesta 42», elige responsable y confirma la llamada. Una segunda confirmación conserva la llamada pendiente. Puedes marcarla como completada en la agenda. Las fechas se interpretan en horario de Santo Domingo.
+
+Usa datos ficticios. Cada dominio guarda sus propios resultados en el navegador. Para reunir los seis resúmenes y descargar el expediente JSON, abre la herramienta dentro de Orbi Suite.
+
+Compila con Node.js 22.23.4, `npm ci` y `npm run build:web`. Publica únicamente `dist-web/`. Para comprobar las reglas, ejecuta `npm test`. La guía de abajo describe la instalación local completa.
+
+![Piloto web de Orbit Seguimiento](docs/web-1-es.png)
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-seguimiento/actions/workflows/check.yml) · [English](README.en.md) · [Prueba local](#probar-en-local) · [Comprobante en móvil](docs/comprobante-movil.png) · [Informe técnico](docs/aceptacion.md)
 
 **«Vuelve a llamar el viernes por la propuesta 42».** El vendedor elige a Laura y revisa la fecha, la cotización y la responsable. Solo al confirmar se guarda la tarea. Si se corta la conexión justo después, puede recuperar el mismo comprobante sin duplicar la llamada en la agenda.
